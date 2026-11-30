@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-bg: #FFFEF3;
+    --paper-dots: #E0E8FA;
+    --ink: #2d2d2d;
+    --accent-pink: #EF3D8B;
+    --accent-blue: #61D0F0;
+    --accent-yellow: #FFE26F;
+    --accent-green: #B5ED79;
+  }
+
+  html {
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 16px;
+    color: #2d2d2d;
+    background-color: #FFFEF3;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    color: #2d2d2d;
+    background-color: #FFFEF3;
+    background-image: radial-gradient(#E0E8FA 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Kalam', cursive, sans-serif;
+    font-weight: 700;
+    color: #2d2d2d;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wavy underline for active navigation links */
+.wavy-underline {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #EF3D8B;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 5px;
+}
+
+/* Interactive Sketch Button tactile mechanics */
+.sketch-pressable {
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 100ms cubic-bezier(0.16, 1, 0.3, 1), background 150ms ease;
+}
+
+@media (hover: hover) {
+  .sketch-pressable:not(:disabled):hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #2d2d2d !important;
+  }
+
+  .sketch-jiggle:hover {
+    animation: sketchJiggle 280ms ease-in-out;
+  }
+
+  .sketch-footer-link:hover {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: #EF3D8B;
+  }
+}
+
+.sketch-pressable:not(:disabled):active {
+  transform: translate(4px, 4px) !important;
+  box-shadow: 0px 0px 0px 0px #2d2d2d !important;
+}
+
+/* Gentle bounce for desktop/tablet decorations */
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.sketch-bounce {
+  animation: gentleBounce 3s ease-in-out infinite;
+}
+
+@keyframes sketchJiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.5deg); }
+  75% { transform: rotate(1.5deg); }
+}
+
+/* Pink SELESAI stamp animation */
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+.stamp-animate {
+  animation: stampSlam 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .sketch-bounce,
+  .sketch-jiggle:hover,
+  .stamp-animate {
+    animation: none !important;
+  }
+
+  .sketch-pressable,
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom sketch scrollbar for inner scrollable containers */
+.sketch-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.sketch-scroll::-webkit-scrollbar-track {
+  background: #FFFEF3;
+  border: 1.5px dashed #2d2d2d;
+  border-radius: 10px;
+}
+
+.sketch-scroll::-webkit-scrollbar-thumb {
+  background: #FFE26F;
+  border: 2px solid #2d2d2d;
+  border-radius: 10px;
+}
+
+/* Print stylesheet for clean A4 Campaign Reports */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #2d2d2d !important;
+    font-size: 12pt !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
